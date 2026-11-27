@@ -1,0 +1,74 @@
+[
+    {
+        "name": "Amazon EC2",
+        "category": "Compute",
+        "description": "Provides resizable virtual servers in the AWS cloud.",
+        "use_case": "Hosting websites, applications, and development environments."
+    },
+    {
+        "name": "AWS Lambda",
+        "category": "Compute",
+        "description": "Runs application code without requiring users to manage servers.",
+        "use_case": "Running event-driven functions and serverless applications."
+    },
+    {
+        "name": "Amazon S3",
+        "category": "Storage",
+        "description": "Provides scalable object storage for files and application data.",
+        "use_case": "Storing backups, images, documents, logs, and static website files."
+    },
+    {
+        "name": "Amazon EBS",
+        "category": "Storage",
+        "description": "Provides block storage volumes for Amazon EC2 instances.",
+        "use_case": "Storing operating systems, applications, and persistent EC2 data."
+    },
+    {
+        "name": "Amazon RDS",
+        "category": "Database",
+        "description": "Provides managed relational databases in the AWS cloud.",
+        "use_case": "Running MySQL, PostgreSQL, MariaDB, Oracle, and SQL Server databases."
+    },
+    {
+        "name": "Amazon DynamoDB",
+        "category": "Database",
+        "description": "Provides a fully managed serverless NoSQL database.",
+        "use_case": "Building applications that need fast and scalable data access."
+    },
+    {
+        "name": "Amazon VPC",
+        "category": "Networking",
+        "description": "Creates an isolated virtual network for AWS resources.",
+        "use_case": "Organizing resources into public and private subnets."
+    },
+    {
+        "name": "Elastic Load Balancing",
+        "category": "Networking",
+        "description": "Distributes incoming network traffic across multiple targets.",
+        "use_case": "Improving application availability and distributing web traffic."
+    },
+    {
+        "name": "Amazon Route 53",
+        "category": "Networking",
+        "description": "Provides scalable DNS and domain-name routing services.",
+        "use_case": "Connecting domain names to websites and cloud applications."
+    },
+    {
+        "name": "AWS IAM",
+        "category": "Security",
+        "description": "Controls access to AWS services and resources.",
+        "use_case": "Creating users, roles, and permissions using least-privilege access."
+    },
+    {
+        "name": "Amazon CloudWatch",
+        "category": "Monitoring",
+        "description": "Collects metrics, logs, and events from AWS resources.",
+        "use_case": "Monitoring application performance and creating automated alerts."
+    },
+    {
+        "name": "AWS CloudFormation",
+        "category": "Management",
+        "description": "Creates and manages AWS infrastructure using templates.",
+        "use_case": "Automating repeatable cloud infrastructure deployments."
+    }
+]
