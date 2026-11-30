@@ -132,8 +132,6 @@ I gained practical experience with:
 
 One of the most useful lessons from this project was understanding that cloud security is not based on a single service. Network design, IAM permissions, routing, and security groups all work together to control how resources can be accessed.
 ## Repository Structure
-
-```text
 ace-cloud-explorer/
 ├── app/
 │   └── Web application files
@@ -154,3 +152,29 @@ The current version of ACE Cloud Explorer demonstrates the core AWS architecture
 - Improving IAM permissions by applying more restrictive least-privilege policies.
 - Adding a NAT Gateway if the private instance requires controlled outbound internet access.
 - Expanding the application to display additional AWS service information.
+
+## Application Features
+
+- Dynamic AWS service information retrieved from Amazon S3.
+- Search by service name, category, description or use case.
+- Automatically generated category filters.
+- Responsive web interface.
+- S3 connection status and error messages.
+
+## Configuration
+
+| Environment Variable | Default Value |
+|---|---|
+| ACE_S3_BUCKET | ace-cloud-explorer-2026 |
+| AWS_REGION | us-east-1 |
+
+The application uses the AWS CLI to retrieve services.json from S3.
+
+The EC2 instance requires an IAM role with permission to read the S3 object.
+
+## Security Measures
+
+- IAM-based access to Amazon S3.
+- No hard-coded AWS access keys.
+- HTML output escaping using htmlspecialchars.
+- Shell argument escaping using escapeshellarg.
