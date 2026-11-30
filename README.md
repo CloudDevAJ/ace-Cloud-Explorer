@@ -1,180 +1,292 @@
+
 # ACE Cloud Explorer
 
-ACE Cloud Explorer is an AWS-based cloud project designed to demonstrate a secure public/private network architecture and dynamic access to cloud service data stored in Amazon S3.
+ACE Cloud Explorer is an AWS-hosted web application designed to help users explore cloud services, their categories, and practical use cases.
+
+The project demonstrates AWS infrastructure deployment, public and private networking, secure resource access, and dynamic application integration with Amazon S3.
 
 ## Project Overview
 
-The project uses AWS networking and compute services to host a web application inside a custom VPC.
+The application is hosted on an Amazon EC2 instance inside a custom Virtual Private Cloud (VPC). Cloud service information is stored in a private Amazon S3 bucket and retrieved dynamically using the AWS CLI.
 
-The architecture includes:
-- A custom VPC
-- Public and private subnets
-- EC2 instances
-- A bastion host for secure access to the private instance
-- Amazon S3 for storing application data
-- IAM roles for secure access to S3 without hard-coded credentials
+The infrastructure also includes a private EC2 instance that is accessible through the public instance acting as a bastion host.
+
+The project was developed to gain practical experience with AWS infrastructure, networking, application deployment, and cloud security.
+
+## Key Features
+
+### Application
+- Dynamic cloud service information retrieved from Amazon S3.
+- Search by service name, category, description, or use case.
+- Automatically generated category filters.
+- Responsive web interface.
+- S3 connection status and error handling.
+- Configurable AWS region and S3 bucket.
+
+### Infrastructure
+- Custom AWS VPC with public and private subnets.
+- Public EC2 instance hosting the web application.
+- Private EC2 instance isolated from direct internet access.
+- Bastion host for controlled SSH access.
+- Private S3 bucket for application data.
+- IAM instance profile for accessing S3 without hard-coded AWS credentials.
+- Security groups for controlling network traffic.
 
 ## Technologies Used
 
-- AWS VPC
-- Amazon EC2
-- Amazon S3
-- AWS IAM
-- Linux
-- Apache
-- PHP
-- HTML/CSS
-- Git and GitHub
-## Key Features
+| Technology | Purpose |
+|---|---|
+| AWS VPC | Virtual network infrastructure |
+| Amazon EC2 | Virtual servers and application hosting |
+| Amazon S3 | Application data storage |
+| AWS IAM | Access management and permissions |
+| AWS CLI | Retrieving application data from S3 |
+| Linux | Server operating environment |
+| Apache | Web server |
+| PHP | Server-side application logic |
+| HTML/CSS | Web interface and styling |
+| JavaScript | Search and category filtering |
+| JSON | Structured cloud service data |
+| Git and GitHub | Version control and documentation |
 
-- AWS VPC with public and private subnets
-- Public EC2 web server hosting the ACE Cloud Explorer application
-- Private EC2 instance protected from direct internet access
-- Bastion-host access to private infrastructure
-- Private Amazon S3 bucket used as the application's data source
-- IAM instance profile for S3 access without hard-coded AWS credentials
-- Dynamic service information loaded from `services.json`
-- Security groups used to control access between resources
 ## Architecture
 
-The application is deployed inside a custom AWS VPC.
+The infrastructure is deployed inside a custom AWS VPC containing a public subnet and a private subnet.
 
-A public EC2 instance is located in the public subnet and can communicate with the internet through an Internet Gateway. A private EC2 instance is isolated from direct internet access.
+The public EC2 instance hosts the Apache web server and PHP application. It also acts as a bastion host for administrative access to the private EC2 instance.
 
-The public instance also acts as a bastion host, allowing secure SSH access to the private instance.
+Application data is stored separately in a private Amazon S3 bucket. The public EC2 instance retrieves this data using an IAM instance profile.
 
-Application data is stored in a private Amazon S3 bucket. EC2 accesses the bucket using an IAM role attached through an instance profile, avoiding the need to store AWS access keys on the server.
-
-## Architecture Diagram
-
-The diagram below shows the AWS architecture used in ACE Cloud Explorer.
+### Architecture Diagram
 
 ![ACE Cloud Explorer Architecture](architecture/architecture.png)
 
-## How the Architecture Works
+### Infrastructure Components
 
-1. The user accesses the ACE Cloud Explorer web application through the public EC2 instance.
-2. The public EC2 instance is hosted inside a public subnet connected to an Internet Gateway.
-3. Application data is stored in a private Amazon S3 bucket.
-4. The EC2 instance accesses S3 through an IAM role attached to the instance, so AWS access keys do not need to be stored in the application.
-5. A private EC2 instance is placed inside the private subnet and cannot be accessed directly from the internet.
-6. Administrative access to the private instance is performed through the public EC2 instance acting as a bastion host.
+| Component | Purpose |
+|---|---|
+| VPC | Provides an isolated virtual network |
+| Public Subnet | Hosts the publicly accessible EC2 instance |
+| Private Subnet | Hosts the isolated EC2 instance |
+| Internet Gateway | Enables internet connectivity for public resources |
+| Route Tables | Control network traffic routing |
+| Security Groups | Control permitted inbound and outbound traffic |
+| Public EC2 | Hosts the application and acts as a bastion host |
+| Private EC2 | Demonstrates private infrastructure deployment |
+| S3 Bucket | Stores cloud service information |
+| IAM Instance Profile | Provides temporary AWS credentials to EC2 |
+
+## How It Works
+
+### Application Workflow
+
+1. The user accesses the web application through the public EC2 instance.
+2. Apache receives the HTTP request and executes the PHP application.
+3. PHP uses the AWS CLI to retrieve `services.json` from Amazon S3.
+4. The EC2 instance authenticates using credentials provided through its IAM instance profile.
+5. PHP processes the JSON data and generates the service cards and category filters.
+6. JavaScript allows users to search and filter the displayed services.
+
+Updating the JSON file in S3 allows the application content to change without modifying the PHP source code.
+
+### Private Instance Access
+
+The private EC2 instance does not have a public IP address.
+
+Administrative access is performed through the public EC2 instance acting as a bastion host.
+
+```text
+Administrator
+      |
+      | SSH
+      v
+Public EC2 / Bastion Host
+      |
+      | SSH over private network
+      v
+Private EC2 Instance
+```
+
+This demonstrates how internal infrastructure can be isolated from direct internet access while remaining accessible for authorized administration.
 
 ## Project Screenshots
 
-### ACE Cloud Explorer Web Application
+### Web Application
 
-The application dynamically displays AWS cloud service information retrieved from Amazon S3.
+The application displays AWS cloud services, descriptions, categories, and practical use cases retrieved from Amazon S3.
 
 ![ACE Cloud Explorer Web Application](Screenshots/ace-home-page.jpg)
 
 ### Amazon S3 Data Source
 
-Cloud service data is stored in a private S3 bucket and retrieved by the EC2 application using an IAM role.
+Cloud service information is stored in a private S3 bucket and retrieved dynamically by the application.
 
 ![Amazon S3 Data](Screenshots/s3-services-data.jpg)
 
 ### Private EC2 Access
 
-The private EC2 instance has no public IP address and is accessed through the public EC2 instance acting as a bastion host.
+The private EC2 instance is accessed through the public EC2 instance acting as a bastion host.
 
 ![Private EC2 Access](Screenshots/private-ec2-access.jpg)
+
+## Setup and Deployment
+
+The infrastructure was deployed manually using AWS to understand how individual cloud services are configured and connected.
+
+### Prerequisites
+
+- Access to an AWS account or AWS learning environment.
+- Permission to create VPC, EC2, and S3 resources.
+- An IAM instance profile with appropriate S3 read permissions.
+- SSH access to the EC2 instances.
+- Apache, PHP, and AWS CLI installed on the public EC2 instance.
+
+### Infrastructure Deployment
+
+1. Create a custom VPC.
+2. Create public and private subnets.
+3. Create and attach an Internet Gateway.
+4. Configure the public and private route tables.
+5. Configure security groups for the EC2 instances.
+6. Launch an EC2 instance in the public subnet.
+7. Launch an EC2 instance in the private subnet without a public IP address.
+8. Create a private S3 bucket.
+9. Upload `services.json` to the S3 bucket.
+10. Attach an IAM instance profile with S3 read permissions to the public EC2 instance.
+
+### Application Deployment
+
+1. Connect to the public EC2 instance using SSH.
+2. Install Apache, PHP, and the AWS CLI.
+3. Copy `index.php` to the Apache document root.
+4. Configure the S3 bucket name and AWS region if required.
+5. Start the Apache web server.
+6. Access the application using the public EC2 address.
+7. Verify that service information is retrieved from S3.
+8. Verify SSH access to the private instance through the bastion host.
+
+## Application Configuration
+
+The application supports environment variables to make deployment reusable across different AWS environments.
+
+| Environment Variable | Default Value | Purpose |
+|---|---|---|
+| `ACE_S3_BUCKET` | `ace-cloud-explorer-2026` | S3 bucket containing application data |
+| `AWS_REGION` | `us-east-1` | AWS region |
+
+The default S3 object is `services.json`.
+
+When deploying the application using a different bucket or region, configure these environment variables in the web server environment.
+
+No AWS access keys are required in the application source code when an appropriate EC2 IAM instance profile is available.
+
+## Security Design
+
+The project demonstrates several infrastructure and application security practices:
+
+- Private subnet isolation.
+- Controlled administrative access through a bastion host.
+- Security groups restricting network traffic.
+- Private S3 bucket access.
+- IAM-based authentication using temporary AWS credentials.
+- No hard-coded AWS access keys.
+- HTML output escaping using `htmlspecialchars()`.
+- Shell argument escaping using `escapeshellarg()`.
+- Application error handling when S3 data is unavailable.
+
+Sensitive files such as SSH private keys and environment configuration files are excluded from version control through `.gitignore`.
 
 ## Challenges and Troubleshooting
 
 ### Accessing the Private EC2 Instance
 
-One challenge during the project was securely accessing the EC2 instance inside the private subnet.
+The private instance could not be accessed directly from the internet because it did not have a public IP address.
 
-The private instance does not have a public IP address, so it cannot be accessed directly from the internet. The public EC2 instance was used as a bastion host to reach the private instance through its private IP address.
-
-This helped demonstrate how private cloud resources can remain isolated from direct internet access while still allowing controlled administrative access.
+This was addressed by using the public EC2 instance as a bastion host and connecting to the private instance through its private IP address.
 
 ### Accessing S3 Without Hard-Coded Credentials
 
-The application needed permission to retrieve the `services.json` file from Amazon S3.
+The PHP application required permission to retrieve `services.json` from a private S3 bucket.
 
-Instead of storing AWS access keys inside the application, an IAM role was attached to the EC2 instance through an instance profile. This allowed the application to access the required S3 object securely using temporary AWS credentials provided by the instance role.
-## Setup and Deployment
+An IAM instance profile was attached to the EC2 instance, allowing the application to access S3 without storing AWS access keys in the source code.
 
-The ACE Cloud Explorer environment was deployed manually in AWS to understand how the individual cloud services connect together.
+### Separating Application Logic and Data
 
-### Deployment Steps
+Instead of storing cloud service information directly inside the PHP code, the information was stored in a JSON file in Amazon S3.
 
-1. Create a custom VPC.
-2. Create a public subnet and a private subnet.
-3. Attach an Internet Gateway to the VPC.
-4. Configure the public route table to send internet traffic through the Internet Gateway.
-5. Launch the public EC2 instance in the public subnet.
-6. Launch the private EC2 instance in the private subnet without a public IP address.
-7. Configure security groups to allow only the required traffic.
-8. Install Apache and PHP on the public EC2 instance.
-9. Upload `services.json` to a private Amazon S3 bucket.
-10. Attach an IAM instance profile to the public EC2 instance with permission to access the required S3 object.
-11. Deploy the ACE Cloud Explorer application to the web server.
-12. Test the web application and verify access to the private instance through the bastion host
-## What I Learned
+This allows application content to be updated independently of the source code.
 
-This project helped me understand how multiple AWS services work together as part of a complete cloud architecture.
+### Application Error Handling
 
-I gained practical experience with:
+The application displays an error message when valid service data cannot be retrieved from S3.
 
-- Designing a VPC with public and private subnets.
-- Configuring Internet Gateways and route tables.
-- Launching and configuring EC2 instances.
-- Understanding the difference between public and private cloud resources.
-- Using a bastion host to access an EC2 instance that does not have a public IP address.
-- Storing application data in Amazon S3.
-- Using IAM roles so applications can access AWS services without hard-coded access keys.
-- Configuring security groups to control network access.
-- Deploying and troubleshooting a web application on a Linux EC2 instance.
-- Documenting a cloud architecture using diagrams and screenshots.
+JavaScript event handling also checks whether the search input exists, preventing unnecessary browser errors when the application cannot load its data.
 
-One of the most useful lessons from this project was understanding that cloud security is not based on a single service. Network design, IAM permissions, routing, and security groups all work together to control how resources can be accessed.
 ## Repository Structure
+
+```text
 ace-cloud-explorer/
 ├── app/
-│   └── Web application files
+│   ├── index.php
+│   ├── services.json
+│   └── README.md
 ├── architecture/
-│   └── AWS architecture diagram
-├── screenshots/
-│   └── Project screenshots
-├── README.md
-└── .gitignore
+│   └── architecture.png
+├── Screenshots/
+│   ├── ace-home-page.jpg
+│   ├── s3-services-data.jpg
+│   └── private-ec2-access.jpg
+├── .gitignore
+└── README.md
+```
+
+## What I Learned
+
+This project helped me understand how multiple AWS services work together to support a cloud-hosted application.
+
+I gained practical experience in:
+
+- Designing AWS virtual networks.
+- Configuring public and private subnets.
+- Understanding Internet Gateways and route tables.
+- Deploying and managing Linux EC2 instances.
+- Configuring security groups.
+- Accessing private infrastructure through a bastion host.
+- Integrating applications with Amazon S3.
+- Using IAM roles instead of hard-coded credentials.
+- Deploying a PHP application using Apache.
+- Troubleshooting cloud infrastructure and application connectivity.
+- Documenting infrastructure using architecture diagrams and GitHub.
+
+One of the most important lessons was understanding how networking, routing, IAM permissions, and security groups work together to control access to cloud resources.
+
+## Project Limitations
+
+The project was developed in an AWS learning environment to demonstrate cloud infrastructure and security fundamentals.
+
+The current implementation:
+
+- Uses manually configured infrastructure.
+- Combines the web server and bastion host on one EC2 instance.
+- Does not provide high availability.
+- Does not include an automated deployment pipeline.
+- Does not include centralized application monitoring.
+
+The original application was demonstrated in the AWS learning environment. Live deployment testing of the latest code improvements remains pending.
+
 ## Future Improvements
 
-The current version of ACE Cloud Explorer demonstrates the core AWS architecture and secure access design. Future improvements could include:
+- Rebuild the infrastructure using Terraform or AWS CloudFormation.
+- Automate application deployment using GitHub Actions.
+- Implement Amazon CloudWatch monitoring and logging.
+- Separate the web server and bastion host.
+- Refine IAM permissions using least-privilege principles.
+- Replace AWS CLI calls with the AWS SDK for PHP.
+- Explore load balancing and Auto Scaling.
+- Add controlled outbound internet access for private resources if required.
 
-- Rebuilding the AWS infrastructure using Terraform or AWS CloudFormation.
-- Adding automated deployment using GitHub Actions.
-- Adding Amazon CloudWatch monitoring and logging.
-- Separating the bastion host and web server into dedicated EC2 instances.
-- Improving IAM permissions by applying more restrictive least-privilege policies.
-- Adding a NAT Gateway if the private instance requires controlled outbound internet access.
-- Expanding the application to display additional AWS service information.
+## Project Background
 
-## Application Features
+This project originated as a Cloud Infrastructure course project at Sheridan College as part of the Bachelor of Computer Science program specializing in Cloud Computing.
 
-- Dynamic AWS service information retrieved from Amazon S3.
-- Search by service name, category, description or use case.
-- Automatically generated category filters.
-- Responsive web interface.
-- S3 connection status and error messages.
-
-## Configuration
-
-| Environment Variable | Default Value |
-|---|---|
-| ACE_S3_BUCKET | ace-cloud-explorer-2026 |
-| AWS_REGION | us-east-1 |
-
-The application uses the AWS CLI to retrieve services.json from S3.
-
-The EC2 instance requires an IAM role with permission to read the S3 object.
-
-## Security Measures
-
-- IAM-based access to Amazon S3.
-- No hard-coded AWS access keys.
-- HTML output escaping using htmlspecialchars.
-- Shell argument escaping using escapeshellarg.
+It has been refined and documented as a portfolio project to demonstrate practical cloud infrastructure, networking, application deployment, and security skills.
